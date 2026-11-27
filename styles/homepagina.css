@@ -1,114 +1,110 @@
-.hero-banner {
-    background-color: #EAF4FF;
-    padding: 24px 24px 40px 24px;
+
+/* Hero */
+.home-hero {
+    padding-block: 24px 40px;
 
     h1 {
         font-weight: 700;
-        font-size: 32px;
         line-height: 40px;
     }
 
     p {
-        font-size: 16px;
         line-height: 24px;
-        color: #455973;
+        color: var(--secondary-text);
     }
 
-    .hero-knoppen {
+    .hero-buttons {
         display: flex;
-        flex-wrap:wrap;
+        flex-wrap: wrap;
         gap: 8px;
-        font-size: 14px;
         line-height: 20px;
 
         /* Grotere telefoons */
         @media (width >= 360px) {
             gap: 16px;
-        
-            a {
-            font-size: 14px;
-            }
         }
     }
 
     a {
-        font-size: 13px; /* bah */
         font-weight: 600;
+        font-size: 14px;
         line-height: 48px;
         box-sizing: border-box;
-        padding-inline:1em;
-
+        padding-inline: 1em;
         text-decoration: none;
         border-radius: 12px;
         white-space: nowrap;
     }
 
-    .primaire-knop {
-        background-color: #1769D4;
+    .primary-button {
+        background-color: var(--accent-color);
         color: white;
-    }   
 
-.secundaire-knop {
-        background-color: white;
-        color: black;
-        border: 1px solid #D5E4F4;
+        &:hover {
+            background-color: var(--accent-color-light);
+        }
+    }
+
+    .secondary-button {
+        background-color: var(--background);
+        color: var(--primary-text);
+        border: 1px solid var(--accent-color-light);
+
+        &:hover {
+            background-color: var(--accent-color-light);
+        }
     }
 
     /* Grotere telefoons */
     @media (width >= 360px) {
-        .hero-knoppen {
+        .hero-buttons {
             gap: 16px;
         }
-
-         a {
-            font-size: 14px;
-        }
-
     }
 }
 
 /* Wat zoek je */
-.wat-zoek-je {
-    background-color: white;
-    padding: 32px 24px 40px 24px;
+.content-section {
+    background-color: var(--background);
+    padding-block: 32px 40px;
 
     p {
-        font-size: 14px;
         line-height: 22px;
-        color: #5F718C;
+        color: var(--secondary-text);
         margin: 0;
-        margin-bottom: 24px; 
+        margin-bottom: 24px;
     }
 
-    .keuze-kaarten {
+    .content-cards {
         display: grid;
         grid-template-columns: 1fr;
         gap: 24px;
-        
+
         h3 {
-            font-size: 18px;
             font-weight: 700;
             line-height: 26px;
             margin: 0;
         }
 
         p {
-            font-size: 14px;
             line-height: 22px;
-            color: #5F718C;
+            color: var(--secondary-text);
             margin: 0;
         }
 
         a {
-            font-size: 14px;
             font-weight: 600;
             line-height: 20px;
-            color: #1769D4;
+            color: var(--accent-color);
 
             display: inline-flex;
             align-items: center;
             gap: 3px;
             text-decoration: none;
+
+            &:hover {
+                color: var(--accent-color-light);
+            }
         }
 
         .material-symbols-outlined {
@@ -118,76 +114,76 @@
 
         /* Tablet */
         @media (width >= 768px) {
-            grid-template-columns: 1fr 1fr;            
+            grid-template-columns: 1fr 1fr;
         }
     }
 
-    .keuze-kaart {
-        border: 1px solid #D5E4F4;
+    .content-card {
+        border: 1px solid var(--accent-color-light);
         border-radius: 18px;
         padding: 24px;
-        background-color: white;
+        background-color: var(--background);
         display: grid;
         grid-template-columns: 1fr;
         gap: 12px;
-        
+
         img {
             width: auto;
             height: 180px;
             object-fit: cover;
             object-position: center;
-        }    
-        
+        }
+
         p {
             max-width: none;
         }
+
         @media (width >= 1024px) {
             img {
                 height: 240px;
             }
         }
     }
-
 }
 
 /* Waarom gemeenteniconen */
-.waarom-gemeenteiconen {
-    background-color: #F7FBFF;
-    padding: 32px 24px 40px 24px;
+.features-section {
+    padding-block: 32px 40px;
+    background-color: #F6F3F9;
 
     p {
-        font-size: 14px;
         line-height: normal;
         margin: 0;
         margin-bottom: 24px;
+        color: var(--secondary-text);
     }
 
-    .voordeel-kaarten {
+    .feature-cards {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 16px;
 
         h3 {
-            font-size: 16px;
             font-weight: 700;
             line-height: 24px;
             text-align: center;
             margin: 0;
-            
+            font-size: 17px;
+           
+
             @media (width >= 360px) {
-                font-size: 18px;
-                line-height: 26px;
-            }  
+                line-height: 26px; 
+                font-size: 20px;
+            }
         }
 
         p {
-            font-size: 14px;
             line-height: 22px;
-            text-align: center;
             margin: 0;
+            font-size: 14px;
             margin-top: 8px;
             margin-bottom: 18px;
-            color: #5F718C;
+            color: var(--secondary-text);
             padding-left: 8px;
             padding-right: 8px;
         }
@@ -197,39 +193,4 @@
             grid-template-columns: 1fr 1fr 1fr 1fr;
         }
     }
-
-    .voordeel-kaart {
-        border: 1px solid #D5E4F4;
-        border-radius: 14px;
-        background-color: white;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        
-        .material-symbols-outlined {
-            background-color: #EAF4FF;
-            border-radius: 50%;
-            border: none;
-            width: 48px;
-            height: 48px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 0;
-            margin-top: 18px;
-            font-size: 30px;
-        }
-    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
