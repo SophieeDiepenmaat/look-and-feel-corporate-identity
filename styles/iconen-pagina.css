@@ -1,52 +1,67 @@
-
 /* Hero iconenpagina */
 .icons-hero {
-    padding: 32px 24px 40px 24px;
+    padding-block: 32px 40px;
+    display: grid;
+    gap: 24px;     
 
-    p {
-        font-size: 14px;
-        line-height: normal;
-        margin: 0;
-        margin-bottom: 24px;
+    @media (width >= 64em) {
+        grid-template-columns: 1fr 1.5fr;
     }
 
-    .feature-cards {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 16px;
-
-        h2 {
-            font-size: 16px;
-            font-weight: 700;
-            line-height: 24px;
-            text-align: center;
+    .hero-content {
+        p {
+            font-size: 14px;
+            line-height: normal;
             margin: 0;
+            margin-bottom: 24px;
+            max-width: none;
+        }
 
-            @media (width >= 360px) {
-                font-size: 18px;
-                line-height: 26px;
+        @media (width >= 64em) {
+            h1 {
+                margin-top: 0;
             }
         }
 
-        p {
-            font-size: 14px;
-            line-height: 22px;
-            text-align: center;
-            margin: 0;
-            margin-top: 8px;
-            margin-bottom: 18px;
-            color: #5F718C;
-            padding-left: 8px;
-            padding-right: 8px;
-        }
+        .search-bar {
+            background-color: white;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            border: 1px solid var(--accent-color-light);
+            padding:  5px 0px 5px 10px;
+            border-radius: 14px;
+            
+            &:focus-within {
+                outline: 1px solid var(--accent-color);
+            }
 
-        /* Desktop */
-        @media (width >= 1024px) {
-            grid-template-columns: 1fr 1fr 1fr 1fr;
+            #search-input {
+                border: none;
+                max-width: none;
+                background-color: transparent;
+
+                &:focus {
+                    outline: none;
+                }
+            }
         }
+    }
+
+    .feature-cards {
+        @media (width >=64em) {
+            align-items: stretch;
+
+            .feature-card {
+                grid-template-rows: auto auto;
+                align-content: center;
+
+                p {
+                    min-height: 66px;
+                }
+            }
+        }
+    
     }
 }
 
-.icons-main {
-    background-color: var(--background);
-}
